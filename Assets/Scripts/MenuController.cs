@@ -6,6 +6,8 @@ public class MenuController : MonoBehaviour
 {
     #region Serialized Fields
 
+    [SerializeField] private GameplayController _gameplayController;
+        
     [SerializeField] private Canvas _menuCanvas;
     [SerializeField] private Canvas _settingsCanvas;
     [SerializeField] private Canvas _gameplayCanvas;
@@ -22,6 +24,10 @@ public class MenuController : MonoBehaviour
     
     private void Awake()
     {
+        _menuCanvas.gameObject.SetActive(true);
+        _settingsCanvas.gameObject.SetActive(false);
+        _gameplayCanvas.gameObject.SetActive(false);
+        
         _exitButton.onClick.AddListener(ExitButtonClicked);
         _settingsButton.onClick.AddListener(SettingsButtonClicked);
         _settingsBackButton.onClick.AddListener(SettingsBackButtonClicked);
@@ -58,12 +64,16 @@ public class MenuController : MonoBehaviour
     {
         _menuCanvas.gameObject.SetActive(false);
         _gameplayCanvas.gameObject.SetActive(true);
+        
+        _gameplayController.StartGameplay();
     }
 
     private void EscapeButtonClicked()
     {
         _menuCanvas.gameObject.SetActive(true);
         _gameplayCanvas.gameObject.SetActive(false);
+        
+        _gameplayController.UnloadGameplay();
     }
     
     #endregion
