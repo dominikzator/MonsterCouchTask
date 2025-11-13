@@ -1,11 +1,11 @@
-using System;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
     #region Serialized Fields
 
-    [SerializeField] private float _moveSpeed = 0.5f;
+    [SerializeField] private float _moveSpeedMin = 0.5f;
+    [SerializeField] private float _moveSpeedMax = 1f;
 
     #endregion
     
@@ -17,23 +17,25 @@ public class Enemy : MonoBehaviour
     private float halfSize;
 
     private bool _stopped;
+
+    private float _moveSpeed;
     
     #endregion
-    
-    
-    
-    void Start()
+
+    #region Private Methods
+
+    private void Start()
     {
         halfSize = transform.localScale.x / 2f;
+        _moveSpeed = Random.Range(_moveSpeedMin, _moveSpeedMax);
     }
 
-    void Update()
+    private void Update()
     {
         if (_stopped)
         {
             return;
         }
-        // Kierunek ucieczki - od gracza w poziomie XZ (przyjmujemy, że Y nie zmieniamy)
         Vector3 direction = transform.position - _playerTransform.position;
         direction.z = 0f;
 
@@ -41,13 +43,11 @@ public class Enemy : MonoBehaviour
         {
             direction.Normalize();
 
-            // Nowa pozycja po przesunięciu w kierunku ucieczki
             Vector3 newPos = transform.position + direction * _moveSpeed * Time.deltaTime;
 
-            // Ograniczenie nowej pozycji do granic obszaru
             newPos.x = Mathf.Clamp(newPos.x, _gameplayController.GetMinBounds().x + halfSize, _gameplayController.GetMaxBounds().x - halfSize);
             newPos.y = Mathf.Clamp(newPos.y, _gameplayController.GetMinBounds().y + halfSize, _gameplayController.GetMaxBounds().y - halfSize);
-            newPos.z = transform.position.z; // zachowaj wysokość
+            newPos.z = transform.position.z;
 
             transform.position = newPos;
         }
@@ -61,9 +61,15 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    #endregion
+
+    #region Public Methods
+
     public void Initialize(GameplayController gameplayController)
     {
         _gameplayController = gameplayController;
         _playerTransform = gameplayController.Player.transform;
     }
+
+    #endregion
 }

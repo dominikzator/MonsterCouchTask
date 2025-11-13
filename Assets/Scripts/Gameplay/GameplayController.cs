@@ -34,8 +34,14 @@ public class GameplayController : MonoBehaviour
     }
 
     #endregion
-
+    
+    #region Actions
+    
     public static event Action GameplayStarted;
+    
+    #endregion
+
+    #region Private Methods
 
     private void Awake()
     {
@@ -47,12 +53,7 @@ public class GameplayController : MonoBehaviour
     {
         UnsubscribeEvents();
     }
-
-    public void StartGameplay()
-    {
-        GameplayStarted?.Invoke();
-    }
-
+    
     private void SubscribeEvents()
     {
         GameplayStarted += PrepareGameplay;
@@ -68,10 +69,20 @@ public class GameplayController : MonoBehaviour
         _camera.backgroundColor = Color.green;
         _enemySpawner.SpawnEnemies();
     }
-    
+
+    #endregion
+
+    #region Public Methods
+
+    public void StartGameplay()
+    {
+        GameplayStarted?.Invoke();
+    }
 
     public void UnloadGameplay()
     {
         _camera.backgroundColor = _cameraMenuColor;
     }
+
+    #endregion
 }
